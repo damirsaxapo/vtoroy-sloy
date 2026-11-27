@@ -21,6 +21,7 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/hero.webp" as="image" />
     <link rel="stylesheet" href="style.css" />
+    <script defer src="assets/vendor/fflate-0.8.2.js"></script>
     <script defer src="app.js"></script>
     <meta
       property="og:url"
@@ -41,10 +42,10 @@
         ></a
       >
       <nav aria-label="Навигация">
-        <a href="#collection">Предметы</a><a href="#compare">До и после</a
-        ><a href="#approach">Как работаем</a>
+        <a href="#collection">Повреждения</a><a href="#compare">До и после</a
+        ><a href="#approach">Стоимость</a>
       </nav>
-      <button class="outline" type="button" data-brief>Обсудить предмет</button>
+      <a class="outline" href="#brief">Оценить по фото</a>
     </header>
     <main id="main">
       <section class="hero wrap" aria-labelledby="headline">
@@ -58,7 +59,10 @@
             вашей. От&nbsp;бабушкиного кресла до&nbsp;находки с&nbsp;блошиного
             рынка.
           </p>
-          <a class="primary" href="#collection">Рассмотреть предметы</a>
+          <div class="hero-actions">
+            <a class="primary" href="#brief">Оценить по фото</a
+            ><a class="underlink" href="#collection">Найти похожий случай</a>
+          </div>
           <p class="materials">
             <span class="woodmark" aria-hidden="true"></span> Массив
             <i></i> Шпон <i></i> Обивка
@@ -94,93 +98,234 @@
       </section>
       <section class="collection" id="collection">
         <div class="wrap">
-          <p class="eyebrow"><span class="rule"></span>Предметная коллекция</p>
+          <p class="eyebrow"><span class="rule"></span>Подбор по проблеме</p>
           <div class="section-title">
-            <h2>Что можно <em>вернуть</em></h2>
+            <h2>Что случилось<br />с <em>мебелью?</em></h2>
             <p>
-              Три предмета и три разных задачи. Откройте карточку, чтобы
-              рассмотреть детали.
+              Выберите повреждение. Ниже появятся похожий случай и подсказка,
+              что сфотографировать для оценки.
             </p>
           </div>
-          <div class="cases" id="cases"></div>
-        </div>
-      </section>
-      <section class="comparison wrap" id="compare">
-        <div class="compare-copy">
-          <p class="eyebrow"><span class="rule"></span>До и после</p>
-          <h2>Тот же стул.<br /><em>Другой взгляд.</em></h2>
-          <p>
-            Тонкий обод, гнутая спинка, светлая сетка сиденья. Сдвиньте границу,
-            чтобы увидеть, как меняют предмет новое плетение и восстановленная
-            отделка.
-          </p>
-          <small>Визуализация реставрации венского стула</small>
-        </div>
-        <div class="compare-pic" style="--split: 48%">
-          <img
-            loading="lazy"
-            src="assets/chair.webp"
-            alt="Венский стул с восстановленной отделкой и целым плетёным сиденьем"
-          /><img
-            loading="lazy"
-            class="before-pic"
-            src="assets/chair-before.webp"
-            alt="Тот же стул с потёртыми ножками и порванным плетением"
-          /><span class="compare-label left">До</span
-          ><span class="compare-label right">После</span
-          ><span class="seam" aria-hidden="true"><i>‹ ›</i></span
-          ><input
-            id="compare-range"
-            type="range"
-            min="0"
-            max="100"
-            value="48"
-            aria-label="Доля изображения до реставрации"
-            aria-valuetext="48 процентов до реставрации"
-          />
+          <div class="symptoms" role="group" aria-label="Выберите повреждение">
+            <button type="button" data-symptom="weave" aria-pressed="true">
+              Порвалось плетение
+            </button>
+            <button type="button" data-symptom="joint" aria-pressed="false">
+              Шатается стул
+            </button>
+            <button type="button" data-symptom="fabric" aria-pressed="false">
+              Протёрлась обивка
+            </button>
+            <button type="button" data-symptom="veneer" aria-pressed="false">
+              Отошёл шпон
+            </button>
+          </div>
+          <article class="case-study" id="compare" aria-labelledby="case-name">
+            <div class="case-image-block">
+              <div class="compare-pic" style="--split: 48%">
+                <img
+                  id="after-photo"
+                  loading="lazy"
+                  src="assets/chair.webp"
+                  alt="Венский стул с новым плетением"
+                />
+                <img
+                  id="before-photo"
+                  loading="lazy"
+                  class="before-pic"
+                  src="assets/chair-before.webp"
+                  alt="Венский стул с порванным плетением"
+                />
+                <span class="compare-label left">До</span
+                ><span class="compare-label right">После</span
+                ><span class="seam" aria-hidden="true"><i>‹ ›</i></span>
+                <input
+                  id="compare-range"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="48"
+                  aria-label="Доля изображения до реставрации"
+                  aria-valuetext="48% до реставрации"
+                />
+              </div>
+              <p class="image-note">
+                Сдвиньте границу, чтобы сравнить отделку.
+              </p>
+              <figure id="case-macro">
+                <img
+                  src="assets/chair-detail.webp"
+                  loading="lazy"
+                  alt="Разрыв плетения крупным планом"
+                />
+                <figcaption>
+                  <strong>Деталь до ремонта</strong
+                  ><span
+                    >Края разрыва показывают, где полотно потеряло
+                    натяжение.</span
+                  >
+                </figcaption>
+              </figure>
+            </div>
+            <div class="case-text">
+              <p class="eyebrow">Пример реставрации</p>
+              <h3 id="case-name" aria-live="polite"></h3>
+              <dl class="facts">
+                <div>
+                  <dt>Что износилось</dt>
+                  <dd id="case-worn"></dd>
+                </div>
+                <div>
+                  <dt>Что сохранили</dt>
+                  <dd id="case-kept"></dd>
+                </div>
+                <div>
+                  <dt>Что восстановили</dt>
+                  <dd id="case-fixed"></dd>
+                </div>
+              </dl>
+              <p class="shot-tip">
+                <strong>Как снять повреждение</strong
+                ><span id="case-tip"></span>
+              </p>
+              <a class="primary" href="#brief" id="case-brief"
+                >Оценить похожий предмет</a
+              >
+            </div>
+          </article>
         </div>
       </section>
       <section class="approach wrap" id="approach">
         <div>
-          <p class="eyebrow"><span class="rule"></span>В мастерской</p>
-          <h2>Сначала понять.<br /><em>Потом чинить.</em></h2>
+          <p class="eyebrow"><span class="rule"></span>Стоимость и сроки</p>
+          <h2>Из чего складывается <em>оценка</em></h2>
+          <div class="estimate-preview">
+            <strong id="estimate-task"></strong
+            ><span id="estimate-numbers"></span
+            ><small
+              >Демонстрационный ориентир для выбранного примера. Точную смету
+              мастер составляет после осмотра.</small
+            >
+          </div>
         </div>
         <div class="steps">
           <details open>
-            <summary>Осмотр и диагностика</summary>
+            <summary>Состояние каркаса</summary>
             <p>
-              По фотографиям определяем, где искать повреждения. В мастерской
-              проверяем соединения, состояние древесины и прочность старого
-              покрытия.
+              Локальная проклейка одного соединения и полная разборка стула
+              требуют разного времени. Если дерево рассохлось внутри, объём
+              работ уточняется при осмотре.
             </p>
           </details>
           <details>
-            <summary>Выбор отделки</summary>
+            <summary>Площадь и материалы</summary>
             <p>
-              На незаметном участке пробуем тон и финиш. Согласуем, какие следы
-              времени сохранить и какой оттенок ткани подойдёт к дереву.
+              Для перетяжки учитывают расход ткани и замену наполнителя. Для
+              шпона и плетения — площадь повреждения, подбор рисунка и
+              подготовку основания.
             </p>
           </details>
           <details>
-            <summary>Ремонт и сборка</summary>
+            <summary>Сушка и очередь в мастерской</summary>
             <p>
-              Укрепляем каркас, восстанавливаем повреждённые участки и наносим
-              выбранное покрытие. Перед сборкой проверяем посадку деталей и
-              устойчивость предмета.
+              Между склейкой, шлифовкой и нанесением финиша нужны паузы. Дату
+              возврата согласуют после выбора материалов и проверки их наличия.
             </p>
           </details>
         </div>
       </section>
-      <section class="invite">
-        <div class="wrap invite-inner">
-          <div>
-            <p class="eyebrow">Ваш предмет</p>
-            <h2>Что у вас <em>сохранилось?</em></h2>
-            <p>Соберите короткое описание для первого разговора с мастером.</p>
+      <section class="invite" id="brief">
+        <div class="wrap estimate-layout">
+          <div class="brief-intro">
+            <p class="eyebrow">Оценка по фото</p>
+            <h2>Покажите <em>предмет.</em></h2>
+            <p>
+              Для первого разговора с мастером подготовьте несколько снимков при
+              дневном свете.
+            </p>
+            <ol class="shot-list">
+              <li>
+                <strong>Предмет целиком</strong
+                ><span
+                  >Снимите спереди под небольшим углом, чтобы были видны форма и
+                  опоры.</span
+                >
+              </li>
+              <li>
+                <strong>Повреждение вблизи</strong><span id="form-tip"></span>
+              </li>
+              <li>
+                <strong>Размер и конструкция</strong
+                ><span
+                  >Положите рядом линейку. Для стула полезен ещё и вид
+                  снизу.</span
+                >
+              </li>
+            </ol>
           </div>
-          <button class="light" type="button" data-brief>
-            Описать предмет
-          </button>
+          <form class="brief-form dialog-copy" id="brief-form">
+            <h3>Карточка для мастера</h3>
+            <p>
+              В демоверсии описание и фотографии сохраняются на вашем
+              устройстве. Готовый файл можно переслать мастеру.
+            </p>
+            <div class="form-row">
+              <div>
+                <label for="item">Предмет</label
+                ><select id="item" required>
+                  <option value="" selected disabled>Выберите предмет</option>
+                  <option>Стул</option>
+                  <option>Кресло</option>
+                  <option>Комод или буфет</option>
+                  <option>Стол</option>
+                  <option>Другой предмет</option>
+                </select>
+              </div>
+              <div>
+                <label for="problem">Повреждение</label
+                ><select id="problem" required>
+                  <option value="" selected disabled>
+                    Выберите повреждение
+                  </option>
+                  <option value="weave">Порвалось плетение</option>
+                  <option value="joint">Шатается стул</option>
+                  <option value="fabric">Протёрлась обивка</option>
+                  <option value="veneer">Отошёл шпон</option>
+                  <option value="other">Другое</option>
+                </select>
+              </div>
+            </div>
+            <label for="sizes"
+              >Примерные размеры <small>в сантиметрах</small></label
+            ><input
+              id="sizes"
+              maxlength="100"
+              placeholder="Например, 45 × 42 × 86 см"
+            />
+            <label for="issue"
+              >Что важно учесть <small id="issue-note">по желанию</small></label
+            ><textarea
+              id="issue"
+              maxlength="2000"
+              rows="2"
+              placeholder="Когда заметили повреждение, что хочется сохранить?"
+            ></textarea>
+            <label for="photos">Фотографии</label
+            ><input
+              type="file"
+              id="photos"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              aria-describedby="file-help"
+            />
+            <p id="file-help">До 4 файлов JPG, PNG или WebP, до 8 МБ каждый.</p>
+            <div id="photo-list"></div>
+            <p id="file-status" role="status"></p>
+            <button class="primary" type="submit" id="save-brief">
+              Скачать карточку
+            </button>
+            <p class="status" role="status"></p>
+          </form>
         </div>
       </section>
     </main>
@@ -189,56 +334,5 @@
         ><img src="icon.svg" alt="" width="32" height="32" />Второй слой.</a
       ><span>Демонстрационный сайт мастерской</span><a href="#top">Наверх</a>
     </footer>
-    <dialog id="case-dialog" aria-labelledby="case-name">
-      <div class="case-body">
-        <button class="close" type="button" aria-label="Закрыть">×</button
-        ><img id="case-img" alt="" />
-        <div class="dialog-copy">
-          <p class="eyebrow" id="case-kind"></p>
-          <h2 id="case-name"></h2>
-          <p id="case-story"></p>
-          <h3>На что обратить внимание</h3>
-          <p id="case-detail"></p>
-          <button class="primary" id="case-brief">
-            Описать похожий предмет
-          </button>
-        </div>
-      </div>
-    </dialog>
-    <dialog id="brief" aria-labelledby="brief-name">
-      <button class="close" type="button" aria-label="Закрыть">×</button>
-      <form id="brief-form" class="dialog-copy">
-        <p class="eyebrow">Карточка для мастера</p>
-        <h2 id="brief-name">Ваш предмет</h2>
-        <p>
-          Подготовьте описание и сохраните его файлом. Заявка из демоверсии
-          никуда не отправляется.
-        </p>
-        <label for="item">Что реставрируем</label
-        ><select id="item">
-          <option>Кресло</option>
-          <option>Комод или буфет</option>
-          <option>Стул</option>
-          <option>Стол</option>
-          <option>Другой предмет</option>
-        </select>
-        <label for="issue">Что требует внимания</label
-        ><textarea
-          id="issue"
-          required
-          maxlength="2000"
-          rows="3"
-          placeholder="Например, шатается ножка, на столешнице пятно от воды"
-        ></textarea
-        ><label for="keep"
-          >Что хочется сохранить <small>по желанию</small></label
-        ><input
-          id="keep"
-          maxlength="250"
-          placeholder="Оттенок дерева, старые ручки…"
-        /><button class="primary" type="submit">Сохранить описание</button>
-        <p class="status" role="status"></p>
-      </form>
-    </dialog>
   </body>
 </html>

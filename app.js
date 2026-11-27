@@ -1,160 +1,299 @@
-const objects = [
-  {
-    name: "Кресло с подлокотниками",
-    label: "Дерево и обивка",
-    image: "hero.webp",
-    item: "Кресло",
-    alt: "Винтажное кресло с деревянными подлокотниками и оливковой обивкой",
-    story:
-      "У этого кресла выразительный силуэт и тёплый рисунок подлокотников. Новая обивка может подчеркнуть их, если подобрать спокойный оттенок и сохранить толщину подушек.",
-    detail:
-      "Под тканью стоит проверить наполнитель и основание сиденья. У каркаса — соединения ножек, люфт подлокотников и следы старого клея.",
-  },
-  {
-    name: "Комод из ореха",
-    label: "Шпон и отделка",
-    image: "sideboard.webp",
-    item: "Комод или буфет",
-    alt: "Деревянный комод с выразительным рисунком ореха",
-    story:
-      "Лицо комода — рисунок дерева на фасадах. При восстановлении отделки важно подобрать тон так, чтобы сохранить различия между светлыми и тёмными волокнами.",
-    detail:
-      "Осмотреть кромки, проверить сцепление шпона и ход ящиков. Перед снятием покрытия мастер делает пробу на малозаметном участке.",
-  },
-  {
-    name: "Венский стул",
-    label: "Гнутое дерево и плетение",
-    image: "chair.webp",
+const furniture = {
+  joint: {
     item: "Стул",
-    alt: "Гнутый деревянный стул с плетёным сиденьем",
-    story:
-      "Лёгкая линия спинки и плетёное сиденье определяют характер стула. Здесь особенно заметны даже небольшие изменения оттенка и рисунка плетения.",
-    detail:
-      "Проверить крепёж под сиденьем, состояние обода и натяжение полотна. Важно сохранить геометрию гнутых деталей при сборке.",
+    image: "joint.webp",
+    before: "joint-before.webp",
+    alt: "Плотное соединение под сиденьем венского стула после ремонта",
+    beforeAlt: "Зазор между деревянными деталями под сиденьем стула",
   },
-];
+  chair: {
+    name: "Венский стул",
+    item: "Стул",
+    image: "chair.webp",
+    before: "chair-before.webp",
+    alt: "Венский стул с плетёным сиденьем",
+    beforeAlt: "Потёртые ножки и разорванное плетение венского стула",
+  },
+  armchair: {
+    name: "Кресло с подлокотниками",
+    item: "Кресло",
+    image: "hero.webp",
+    before: "hero-before.webp",
+    alt: "Дубовое кресло с оливковой обивкой",
+    beforeAlt: "То же кресло с протёртой обивкой",
+  },
+  dresser: {
+    name: "Комод из ореха",
+    item: "Комод или буфет",
+    image: "sideboard.webp",
+    before: "sideboard-before.webp",
+    alt: "Ореховый комод с восстановленным шпоном",
+    beforeAlt: "Тот же комод с повреждённой кромкой шпона",
+  },
+};
+const repairs = {
+  weave: {
+    subject: "chair",
+    title: "Новое плетение для венского стула",
+    worn: "Полотно порвалось в середине сиденья и перестало держать натяжение.",
+    kept: "Гнутую спинку, обод сиденья и рисунок дерева.",
+    fixed:
+      "Старое полотно сняли, паз очистили, новую сетку натянули и закрепили в ободе.",
+    tip: "Снимите разрыв сверху и край плетения снизу, там, где полотно входит в обод.",
+    estimate: "Замена плетения одного сиденья",
+    numbers: "от 8 000 ₽ · 4–7 рабочих дней",
+  },
+  joint: {
+    subject: "joint",
+    title: "Устойчивость венского стула",
+    worn: "Крепление под сиденьем ослабло. Под нагрузкой ножка смещалась относительно обода.",
+    kept: "Родные гнутые ножки и спинку. При разборке отметили положение каждой детали.",
+    fixed:
+      "Разобрали подвижный узел, восстановили посадку и собрали каркас. После сборки проверили опору на ровном полу.",
+    tip: "Снимите шаткий узел снизу и место, где ножка входит в обод. Покажите трещину или зазор рядом с линейкой.",
+    estimate: "Ремонт одного соединения стула",
+    numbers: "от 3 500 ₽ · 2–4 рабочих дня",
+  },
+  fabric: {
+    subject: "armchair",
+    title: "Новая обивка любимого кресла",
+    worn: "На посадочном месте ткань истончилась, волокна разошлись на сгибе.",
+    kept: "Дубовый каркас, подлокотники и пропорции мягких подушек.",
+    fixed:
+      "Сняли старые чехлы, проверили основание и обтянули подушки плотной тканью оливкового оттенка.",
+    tip: "Снимите всё сиденье и крупно протёртое место. Добавьте боковой профиль подушки, чтобы было видно проседание.",
+    estimate: "Перетяжка сиденья и спинки",
+    numbers: "от 15 000 ₽ · 5–10 рабочих дней",
+  },
+  veneer: {
+    subject: "dresser",
+    title: "Целая кромка орехового комода",
+    worn: "У края фасада шпон отслоился, местами открылось основание.",
+    kept: "Основную облицовку фасадов, направление волокон и латунные ручки.",
+    fixed:
+      "Закрепили поднятые края и поставили вставку по рисунку древесины. Тон подбирали после пробного выкраса.",
+    tip: "Снимите фасад прямо и сбоку при косом свете. Положите линейку у края отслоения, не приподнимая шпон.",
+    estimate: "Локальный ремонт кромки шпона",
+    numbers: "от 6 000 ₽ · 3–6 рабочих дней",
+  },
+};
+const genericTip =
+  "Снимите повреждение прямо и сбоку при хорошем свете. Включите в кадр участок целой поверхности рядом.";
+const element = (id) => document.getElementById(id);
+const slider = element("compare-range");
+const problem = element("problem");
+const item = element("item");
+let selected = "weave";
+function moveBoundary(percent) {
+  slider.value = percent;
+  slider.parentElement.style.setProperty("--split", percent + "%");
+  slider.setAttribute("aria-valuetext", percent + "% до реставрации");
+}
+function setFormCase(key) {
+  problem.value = key;
+  item.value = furniture[repairs[key].subject].item;
+  element("form-tip").textContent = repairs[key].tip;
+  updateDescriptionRequirement();
+}
+function selectCase(key) {
+  selected = key;
+  const example = repairs[key];
+  const piece = furniture[example.subject];
+  for (const button of document.querySelectorAll("[data-symptom]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.symptom === key));
+  }
+  const content = {
+    "case-name": example.title,
+    "case-worn": example.worn,
+    "case-kept": example.kept,
+    "case-fixed": example.fixed,
+    "case-tip": example.tip,
+    "estimate-task": example.estimate,
+    "estimate-numbers": example.numbers,
+  };
+  for (const [id, value] of Object.entries(content))
+    element(id).textContent = value;
+  element("after-photo").src = "assets/" + piece.image;
+  element("after-photo").alt = piece.alt;
+  element("before-photo").src = "assets/" + piece.before;
+  element("before-photo").alt = piece.beforeAlt;
+  element("case-macro").hidden = key !== "weave";
+  document.querySelector(".image-note").textContent =
+    key === "joint"
+      ? "Сдвиньте границу и сравните стык деталей. Слева в соединении виден зазор."
+      : "Сдвиньте границу, чтобы рассмотреть повреждение и результат.";
+  moveBoundary(48);
+}
+document.querySelectorAll("[data-symptom]").forEach((button) =>
+  button.addEventListener("click", () => {
+    selectCase(button.dataset.symptom);
+    setFormCase(selected);
+  }),
+);
+slider.addEventListener("input", () => moveBoundary(slider.value));
+element("case-brief").addEventListener("click", () => setFormCase(selected));
 
-const cards = document.querySelector("#cases");
-const caseDialog = document.querySelector("#case-dialog");
-const brief = document.querySelector("#brief");
-const heroPhoto = document.querySelector("#featured-img");
-let selected = 0;
+const featuredPieces = [furniture.armchair, furniture.dresser, furniture.chair];
 let featured = 0;
-
-function showCase(index) {
-  selected = index;
-  const entry = objects[index];
-  const photo = document.querySelector("#case-img");
-  photo.src = "assets/" + entry.image;
-  photo.alt = entry.alt;
-  for (const [id, value] of Object.entries({
-    "case-name": entry.name,
-    "case-kind": entry.label,
-    "case-story": entry.story,
-    "case-detail": entry.detail,
-  })) {
-    document.getElementById(id).textContent = value;
-  }
-  caseDialog.showModal();
-  caseDialog.scrollTop = 0;
-}
-for (const [index, entry] of objects.entries()) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "case-card";
-  button.innerHTML =
-    '<span class="case-photo"><img loading="lazy" src="assets/' +
-    entry.image +
-    '" alt="' +
-    entry.alt +
-    '"></span><span class="case-meta">' +
-    entry.label +
-    '</span><span class="case-name">' +
-    entry.name +
-    '</span><span class="case-open">Рассмотреть</span>';
-  button.addEventListener("click", () => showCase(index));
-  cards.append(button);
-}
-function move(step) {
-  featured = (featured + step + objects.length) % objects.length;
-  const target = objects[featured];
-  heroPhoto.src = "assets/" + target.image;
-  heroPhoto.alt = target.alt;
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    heroPhoto.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 280 });
-  }
-  document.querySelector("#featured-title").textContent = target.name;
-  document.querySelector("#position").textContent =
+function moveFeatured(step) {
+  featured = (featured + step + featuredPieces.length) % featuredPieces.length;
+  const piece = featuredPieces[featured];
+  const image = element("featured-img");
+  image.src = "assets/" + piece.image;
+  image.alt = piece.alt;
+  element("featured-title").textContent = piece.name;
+  element("position").textContent =
     String(featured + 1).padStart(2, "0") + " / 03";
-}
-document.querySelector(".prev").addEventListener("click", () => move(-1));
-document.querySelector(".next").addEventListener("click", () => move(1));
-function openBrief() {
-  brief.querySelector(".status").textContent = "";
-  brief.showModal();
-  brief.scrollTop = 0;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    image.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 280 });
 }
 document
-  .querySelectorAll("[data-brief]")
-  .forEach((button) => button.addEventListener("click", openBrief));
-document.querySelector("#case-brief").addEventListener("click", () => {
-  caseDialog.close();
-  document.querySelector("#item").value = objects[selected].item;
-  openBrief();
-});
-for (const dialog of document.querySelectorAll("dialog")) {
-  dialog
-    .querySelector(".close")
-    .addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    const bounds = dialog.getBoundingClientRect();
-    if (
-      event.target === dialog &&
-      (event.clientX < bounds.left ||
-        event.clientX > bounds.right ||
-        event.clientY < bounds.top ||
-        event.clientY > bounds.bottom)
-    )
-      dialog.close();
-  });
+  .querySelector(".next")
+  .addEventListener("click", () => moveFeatured(1));
+document
+  .querySelector(".prev")
+  .addEventListener("click", () => moveFeatured(-1));
+function updateDescriptionRequirement() {
+  element("issue").required = problem.value === "other";
+  element("issue").setCustomValidity("");
+  element("issue-note").textContent = element("issue").required
+    ? "опишите повреждение"
+    : "по желанию";
 }
-document.querySelector("#brief-form").addEventListener("submit", (event) => {
+problem.addEventListener("change", () => {
+  element("form-tip").textContent = repairs[problem.value]?.tip || genericTip;
+  updateDescriptionRequirement();
+});
+selectCase(selected);
+element("form-tip").textContent = genericTip;
+
+const photos = [];
+const picker = element("photos");
+const submit = element("save-brief");
+const extensions = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+};
+function renderPhotos() {
+  const list = element("photo-list");
+  list.replaceChildren();
+  for (const photo of photos) {
+    const row = document.createElement("div");
+    const img = new Image();
+    img.src = photo.url;
+    img.alt = "";
+    const name = document.createElement("span");
+    name.textContent = photo.file.name;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Убрать";
+    remove.setAttribute("aria-label", "Убрать " + photo.file.name);
+    remove.addEventListener("click", () => {
+      photos.splice(photos.indexOf(photo), 1);
+      URL.revokeObjectURL(photo.url);
+      renderPhotos();
+      element("file-status").textContent = "Файл убран.";
+      picker.focus();
+    });
+    row.append(img, name, remove);
+    list.append(row);
+  }
+  submit.textContent = photos.length
+    ? "Скачать карточку с фото (.zip)"
+    : "Скачать карточку (.txt)";
+}
+picker.addEventListener("change", async () => {
+  const files = [...picker.files];
+  picker.value = "";
+  picker.disabled = submit.disabled = true;
+  const messages = [];
+  try {
+    for (const file of files) {
+      if (photos.length >= 4) {
+        messages.push(
+          "Помещается до четырёх фотографий. Уберите лишнюю, чтобы добавить другую.",
+        );
+        break;
+      }
+      if (!extensions[file.type] || file.size > 8 * 1024 * 1024) {
+        messages.push(file.name + " — выберите JPG, PNG или WebP до 8 МБ.");
+        continue;
+      }
+      const url = URL.createObjectURL(file);
+      const preview = new Image();
+      preview.src = url;
+      try {
+        await preview.decode();
+        photos.push({ file, url });
+      } catch {
+        URL.revokeObjectURL(url);
+        messages.push(file.name + " — изображение не открылось.");
+      }
+    }
+  } finally {
+    picker.disabled = submit.disabled = false;
+    renderPhotos();
+    element("file-status").textContent =
+      messages.join(" ") || "Добавлено фотографий: " + photos.length + ".";
+  }
+});
+const form = element("brief-form");
+const status = form.querySelector(".status");
+form.addEventListener("input", () => {
+  status.textContent = "";
+  element("issue").setCustomValidity("");
+});
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const issue = document.querySelector("#issue");
-  if (!issue.value.trim()) {
-    issue.setCustomValidity("Добавьте короткое описание предмета.");
-    issue.reportValidity();
+  const note = element("issue").value.trim();
+  if (element("issue").required && !note) {
+    element("issue").setCustomValidity("Опишите, что случилось с предметом.");
+    element("issue").reportValidity();
     return;
   }
+  const attachments = [...photos];
   const lines = [
-    "Второй слой — карточка предмета",
+    "Второй слой — карточка для предварительной оценки",
     "",
-    "Предмет: " + document.querySelector("#item").value,
-    "Что требует внимания: " + issue.value.trim(),
-    "Хочется сохранить: " +
-      (document.querySelector("#keep").value.trim() || "Обсудить с мастером"),
-    "",
-    "К описанию полезно приложить фото предмета целиком и крупные планы повреждений.",
+    "Предмет: " + item.value,
+    "Повреждение: " + problem.selectedOptions[0].textContent,
+    "Размеры: " + (element("sizes").value.trim() || "Уточнить"),
+    "Комментарий: " + (note || "—"),
+    "Приложено фото: " + attachments.length,
   ];
-  const file = new Blob(["\uFEFF", lines.join("\r\n")], {
-    type: "text/plain;charset=utf-8",
-  });
-  const url = URL.createObjectURL(file);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "Второй слой — карточка предмета.txt";
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
-  brief.querySelector(".status").textContent =
-    "Описание подготовлено для скачивания.";
+  const description = "\uFEFF" + lines.join("\r\n");
+  submit.disabled = picker.disabled = true;
+  try {
+    let file = new Blob([description], { type: "text/plain;charset=utf-8" });
+    let extension = ".txt";
+    if (attachments.length) {
+      const contents = {
+        "Описание.txt": new TextEncoder().encode(description),
+      };
+      for (const [i, photo] of attachments.entries()) {
+        contents["Фото-" + (i + 1) + "." + extensions[photo.file.type]] =
+          new Uint8Array(await photo.file.arrayBuffer());
+      }
+      file = new Blob([fflate.zipSync(contents, { level: 0 })], {
+        type: "application/zip",
+      });
+      extension = ".zip";
+    }
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(file);
+    link.href = url;
+    link.download = "Второй слой — оценка" + extension;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    status.textContent = "Карточка подготовлена. Её можно передать мастеру.";
+  } catch {
+    status.textContent =
+      "Не удалось подготовить файл. Повторите скачивание или попробуйте фото меньшего размера.";
+  } finally {
+    submit.disabled = picker.disabled = false;
+  }
 });
-document
-  .querySelector("#issue")
-  .addEventListener("input", (event) => event.target.setCustomValidity(""));
-document.querySelector("#compare-range").addEventListener("input", (event) => {
-  const range = event.target;
-  range.parentElement.style.setProperty("--split", range.value + "%");
-  range.setAttribute("aria-valuetext", range.value + "% до реставрации");
-});
+renderPhotos();
