@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Второй слой — мастерская реставрации мебели</title>
+  <meta name="description" content="Ремонт деревянной мебели, восстановление отделки и перетяжка. Рассмотрите предметы и составьте описание своей мебели для мастера.">
+  <meta name="theme-color" content="#f5f2e9"><meta property="og:title" content="Второй слой — реставрация мебели">
+  <meta property="og:description" content="У вещей есть вторая жизнь. Посмотрите на мебель глазами реставратора.">
+  <meta property="og:image" content="https://damirsaxapo.github.io/vtoroy-sloy/assets/hero.webp">
+  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="preload" href="assets/hero.webp" as="image"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">К содержанию</a>
+<header class="wrap header">
+  <a class="brand" href="#top" aria-label="Второй слой, главная"><img src="icon.svg" alt="" width="42" height="42"><span>Второй слой<span class="brand-dot">.</span></span></a>
+  <nav aria-label="Навигация"><a href="#collection">Предметы</a><a href="#compare">До и после</a><a href="#approach">Как работаем</a></nav>
+  <button class="outline" type="button" data-brief>Обсудить предмет</button>
+</header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="headline">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="rule"></span>Мастерская реставрации мебели</p>
+    <h1 id="headline">У вещей есть<br><em>вторая жизнь.</em></h1>
+    <p class="intro">Восстанавливаем деревянную мебель и&nbsp;бережём то, что делает её вашей. От&nbsp;бабушкиного кресла до&nbsp;находки с&nbsp;блошиного рынка.</p>
+    <a class="primary" href="#collection">Рассмотреть предметы</a>
+    <p class="materials"><span class="woodmark" aria-hidden="true"></span> Массив <i></i> Шпон <i></i> Обивка</p>
+  </div>
+  <figure class="hero-figure">
+    <div class="image-window"><img id="featured-img" src="assets/hero.webp" fetchpriority="high" alt="Винтажное кресло с деревянными подлокотниками"></div>
+    <figcaption><div aria-live="polite"><small>Предмет в фокусе</small><span id="featured-title">Кресло с подлокотниками</span></div><div class="paging"><span id="position">01 / 03</span><button class="round prev" aria-label="Предыдущий предмет"></button><button class="round next" aria-label="Следующий предмет"></button></div></figcaption>
+  </figure>
+</section>
+<section class="collection" id="collection">
+  <div class="wrap"><p class="eyebrow"><span class="rule"></span>Предметная коллекция</p>
+  <div class="section-title"><h2>Что можно <em>вернуть</em></h2><p>Три предмета и три разных задачи. Откройте карточку, чтобы рассмотреть детали.</p></div>
+  <div class="cases" id="cases"></div></div>
+</section>
+<section class="comparison wrap" id="compare"><div class="compare-copy"><p class="eyebrow"><span class="rule"></span>До и после</p><h2>Тот же стул.<br><em>Другой взгляд.</em></h2><p>Тонкий обод, гнутая спинка, светлая сетка сиденья. Сдвиньте границу, чтобы увидеть, как меняют предмет новое плетение и восстановленная отделка.</p><small>Визуализация реставрации венского стула</small></div>
+  <div class="compare-pic" style="--split:48%"><img loading="lazy" src="assets/chair.webp" alt="Венский стул с восстановленной отделкой и целым плетёным сиденьем"><img loading="lazy" class="before-pic" src="assets/chair-before.webp" alt="Тот же стул с потёртыми ножками и порванным плетением"><span class="compare-label left">До</span><span class="compare-label right">После</span><span class="seam" aria-hidden="true"><i>‹ ›</i></span><input id="compare-range" type="range" min="0" max="100" value="48" aria-label="Доля изображения до реставрации" aria-valuetext="48 процентов до реставрации"></div>
+</section>
+<section class="approach wrap" id="approach"><div><p class="eyebrow"><span class="rule"></span>В мастерской</p><h2>Сначала понять.<br><em>Потом чинить.</em></h2></div>
+  <div class="steps">
+    <details open><summary>Осмотр и диагностика</summary><p>По фотографиям определяем, где искать повреждения. В мастерской проверяем соединения, состояние древесины и прочность старого покрытия.</p></details>
+    <details><summary>Выбор отделки</summary><p>На незаметном участке пробуем тон и финиш. Согласуем, какие следы времени сохранить и какой оттенок ткани подойдёт к дереву.</p></details>
+    <details><summary>Ремонт и сборка</summary><p>Укрепляем каркас, восстанавливаем повреждённые участки и наносим выбранное покрытие. Перед сборкой проверяем посадку деталей и устойчивость предмета.</p></details>
+  </div>
+</section>
+<section class="invite"><div class="wrap invite-inner"><div><p class="eyebrow">Ваш предмет</p><h2>Что у вас <em>сохранилось?</em></h2><p>Соберите короткое описание для первого разговора с мастером.</p></div><button class="light" type="button" data-brief>Описать предмет</button></div></section>
+</main>
+<footer class="wrap footer"><a class="brand" href="#top"><img src="icon.svg" alt="" width="32" height="32">Второй слой.</a><span>Демонстрационный сайт мастерской</span><a href="#top">Наверх</a></footer>
+<dialog id="case-dialog" aria-labelledby="case-name"><div class="case-body"><button class="close" type="button" aria-label="Закрыть">×</button><img id="case-img" alt=""><div class="dialog-copy"><p class="eyebrow" id="case-kind"></p><h2 id="case-name"></h2><p id="case-story"></p><h3>На что обратить внимание</h3><p id="case-detail"></p><button class="primary" id="case-brief">Описать похожий предмет</button></div></div></dialog>
+<dialog id="brief" aria-labelledby="brief-name"><button class="close" type="button" aria-label="Закрыть">×</button><form id="brief-form" class="dialog-copy"><p class="eyebrow">Карточка для мастера</p><h2 id="brief-name">Ваш предмет</h2><p>Подготовьте описание и сохраните его файлом. Заявка из демоверсии никуда не отправляется.</p>
+<label for="item">Что реставрируем</label><select id="item"><option>Кресло</option><option>Комод или буфет</option><option>Стул</option><option>Стол</option><option>Другой предмет</option></select>
+<label for="issue">Что требует внимания</label><textarea id="issue" required maxlength="2000" rows="3" placeholder="Например, шатается ножка, на столешнице пятно от воды"></textarea><label for="keep">Что хочется сохранить <small>по желанию</small></label><input id="keep" maxlength="250" placeholder="Оттенок дерева, старые ручки…"><button class="primary" type="submit">Сохранить описание</button><p class="status" role="status"></p></form></dialog>
+</body></html>
