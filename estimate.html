@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Оценка по фото — Второй слой</title>
+    <meta
+      name="description"
+      content="Подготовьте описание мебели, её размеры и фотографии повреждений. Скачайте карточку предмета с фото."
+    />
+    <meta name="theme-color" content="#f7f5ed" />
+    <link
+      rel="canonical"
+      href="https://damirsaxapo.github.io/vtoroy-sloy/estimate.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Оценка по фото — Второй слой" />
+    <meta
+      property="og:description"
+      content="Подготовьте описание мебели, её размеры и фотографии повреждений. Скачайте карточку предмета с фото."
+    />
+    <meta
+      property="og:url"
+      content="https://damirsaxapo.github.io/vtoroy-sloy/estimate.html"
+    />
+    <meta
+      property="og:image"
+      content="https://damirsaxapo.github.io/vtoroy-sloy/assets/share.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="pages.css" />
+    <script defer src="navigation.js"></script>
+    <script defer src="assets/vendor/fflate-0.8.2.js"></script>
+    <script defer src="app.js?v=multi-1"></script>
+  </head>
+  <body id="top" class="wood" data-page="estimate">
+    <a class="skip" href="#main">К содержанию</a>
+    <header class="site-head">
+      <div class="wrap head-bar">
+        <a class="brand" href="./" aria-label="Второй слой, главная"
+          ><img src="icon.svg" width="36" height="36" alt="" /><span
+            >Второй слой.</span
+          ></a
+        >
+        <nav class="wide-nav" aria-label="Основные разделы">
+          <a href="projects.html">Работы</a
+          ><a href="workshop.html">Мастерская</a
+          ><a href="care.html">Уход и материалы</a>
+        </nav>
+        <a class="nav-cta" href="estimate.html">Оценить по фото</a>
+        <details class="mobile-nav">
+          <summary aria-label="Меню сайта">Меню</summary>
+          <nav aria-label="Мобильное меню">
+            <a href="./">Главная</a><a href="projects.html">Работы</a
+            ><a href="workshop.html">Мастерская</a
+            ><a href="care.html">Уход и материалы</a
+            ><a href="estimate.html" aria-current="page">Оценить по фото</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="wrap crumbs" aria-label="Хлебные крошки">
+        <a class="" href="./">Главная</a
+        ><span aria-current="page">Оценка по фото</span>
+      </nav>
+      <section class="invite" id="brief">
+        <div class="wrap estimate-layout">
+          <div class="brief-intro">
+            <p class="eyebrow">Оценка по фото</p>
+            <h1>Покажите <em>предмет.</em></h1>
+            <p>
+              Для первого разговора с мастером подготовьте несколько снимков при
+              дневном свете.
+            </p>
+            <ol class="shot-list">
+              <li>
+                <strong>Предмет целиком</strong
+                ><span
+                  >Снимите спереди под небольшим углом, чтобы были видны форма и
+                  опоры.</span
+                >
+              </li>
+              <li>
+                <strong>Повреждение вблизи</strong><span id="form-tip"></span>
+              </li>
+              <li>
+                <strong>Размер и конструкция</strong
+                ><span
+                  >Положите рядом линейку. Для стула полезен ещё и вид
+                  снизу.</span
+                >
+              </li>
+            </ol>
+            <figure class="context-photo">
+              <img
+                alt="Пример крупного плана повреждения для мастера"
+                decoding="async"
+                loading="lazy"
+                src="assets/chair-detail.webp"
+              />
+            </figure>
+          </div>
+          <form class="brief-form dialog-copy" id="brief-form">
+            <h3>Карточка для мастера</h3>
+            <p>
+              В демоверсии описание и фотографии сохраняются на вашем
+              устройстве. Готовый файл можно переслать мастеру.
+            </p>
+            <div class="form-row">
+              <div>
+                <label for="item">Предмет</label
+                ><select id="item" required="">
+                  <option disabled="" selected="" value="">
+                    Выберите предмет
+                  </option>
+                  <option>Стул</option>
+                  <option>Кресло</option>
+                  <option>Комод или буфет</option>
+                  <option>Стол</option>
+                  <option>Другой предмет</option>
+                </select>
+              </div>
+              <div>
+                <label for="problem">Повреждение</label
+                ><select id="problem" required="">
+                  <option disabled="" selected="" value="">
+                    Выберите повреждение
+                  </option>
+                  <option value="weave">Порвалось плетение</option>
+                  <option value="joint">Шатается стул</option>
+                  <option value="fabric">Протёрлась обивка</option>
+                  <option value="veneer">Отошёл шпон</option>
+                  <option value="other">Другое</option>
+                </select>
+              </div>
+            </div>
+            <label for="sizes"
+              >Примерные размеры <small>в сантиметрах</small></label
+            ><input
+              id="sizes"
+              maxlength="100"
+              placeholder="Например, 45 × 42 × 86 см"
+            />
+            <label for="issue"
+              >Что важно учесть <small id="issue-note">по желанию</small></label
+            ><textarea
+              id="issue"
+              maxlength="2000"
+              placeholder="Когда заметили повреждение, что хочется сохранить?"
+              rows="2"
+            ></textarea>
+            <label for="photos">Фотографии</label
+            ><input
+              accept="image/jpeg,image/png,image/webp"
+              aria-describedby="file-help"
+              id="photos"
+              multiple=""
+              type="file"
+            />
+            <p id="file-help">До 4 файлов JPG, PNG или WebP, до 8 МБ каждый.</p>
+            <div id="photo-list"></div>
+            <p id="file-status" role="status"></p>
+            <button class="primary" id="save-brief" type="submit">
+              Скачать карточку
+            </button>
+            <p class="status" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="foot-row">
+          <a class="brand" href="./" aria-label="Второй слой, главная"
+            ><img src="icon.svg" width="36" height="36" alt="" /><span
+              >Второй слой.</span
+            ></a
+          >
+          <nav aria-label="Разделы в подвале">
+            <a href="projects.html">Работы</a
+            ><a href="workshop.html">Мастерская</a
+            ><a href="care.html">Уход и материалы</a
+            ><a href="estimate.html" aria-current="page">Оценить по фото</a>
+          </nav>
+        </div>
+        <div class="foot-end">
+          <span>Демонстрационный сайт мастерской</span><a href="#top">Наверх</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
