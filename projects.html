@@ -1,50 +1,51 @@
 <!doctype html>
+
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Работы и повреждения — Второй слой</title>
     <meta
+      content="Четыре истории реставрации с фотографиями до и после. Плетение, каркас, обивка и шпон, ориентиры по стоимости и срокам."
       name="description"
-      content="Четыре истории реставрации с фотографиями до и после. Плетение, каркас, обивка и шпон, ориентиры по стоимости и срокам."
     />
-    <meta name="theme-color" content="#f7f5ed" />
+    <meta content="#f4f0e7" name="theme-color" />
     <link
-      rel="canonical"
       href="https://damirsaxapo.github.io/vtoroy-sloy/projects.html"
+      rel="canonical"
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ru_RU" />
-    <meta property="og:title" content="Работы и повреждения — Второй слой" />
+    <meta content="website" property="og:type" />
+    <meta content="ru_RU" property="og:locale" />
+    <meta content="Работы и повреждения — Второй слой" property="og:title" />
     <meta
-      property="og:description"
       content="Четыре истории реставрации с фотографиями до и после. Плетение, каркас, обивка и шпон, ориентиры по стоимости и срокам."
+      property="og:description"
     />
     <meta
-      property="og:url"
       content="https://damirsaxapo.github.io/vtoroy-sloy/projects.html"
+      property="og:url"
     />
     <meta
-      property="og:image"
       content="https://damirsaxapo.github.io/vtoroy-sloy/assets/chair.webp"
+      property="og:image"
     />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="icon.svg" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="pages.css" />
-    <script defer src="navigation.js"></script>
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="icon.svg" rel="icon" />
+    <link href="style.css?v=archive-2" rel="stylesheet" />
+    <link href="pages.css?v=archive-2" rel="stylesheet" />
+    <script defer="" src="navigation.js?v=archive-2"></script>
   </head>
-  <body id="top" class="wood" data-page="projects">
+  <body class="wood" data-page="projects" id="top">
     <a class="skip" href="#main">К содержанию</a>
     <header class="site-head">
       <div class="wrap head-bar">
-        <a class="brand" href="./" aria-label="Второй слой, главная"
-          ><img src="icon.svg" width="36" height="36" alt="" /><span
-            >Второй слой.</span
+        <a aria-label="Второй слой, главная" class="brand" href="./"
+          ><img alt="" height="36" src="icon.svg" width="36" /><span
+            >Второй слой</span
           ></a
         >
-        <nav class="wide-nav" aria-label="Основные разделы">
-          <a href="projects.html" aria-current="page">Работы</a
+        <nav aria-label="Основные разделы" class="wide-nav">
+          <a aria-current="page" href="projects.html">Работы</a
           ><a href="workshop.html">Мастерская</a
           ><a href="care.html">Уход и материалы</a>
         </nav>
@@ -53,7 +54,7 @@
           <summary aria-label="Меню сайта">Меню</summary>
           <nav aria-label="Мобильное меню">
             <a href="./">Главная</a
-            ><a href="projects.html" aria-current="page">Работы</a
+            ><a aria-current="page" href="projects.html">Работы</a
             ><a href="workshop.html">Мастерская</a
             ><a href="care.html">Уход и материалы</a
             ><a href="estimate.html">Оценить по фото</a>
@@ -62,72 +63,157 @@
       </div>
     </header>
     <main id="main">
-      <nav class="wrap crumbs" aria-label="Хлебные крошки">
+      <nav aria-label="Хлебные крошки" class="wrap crumbs">
         <a class="" href="./">Главная</a
         ><span aria-current="page">Работы и повреждения</span>
       </nav>
-      <div class="wrap study-index">
-        <div class="page-intro">
-          <p class="overline">Архив мастерской</p>
-          <h1>Работы и повреждения</h1>
-          <p>
+      <section class="wrap archive-block archive-page">
+        <div class="intro-pair">
+          <div>
+            <p class="eyebrow">Архив мастерской</p>
+            <h1>Картотека<br /><em>реставраций.</em></h1>
+          </div>
+          <p class="lede">
             Выберите знакомую проблему. В каждом разборе — один предмет,
             сравнение до и после, ход ремонта и ракурсы для предварительной
             оценки.
           </p>
         </div>
-        <div class="story-grid count-2">
-          <a class="story-card" href="weave.html"
-            ><div class="card-image">
-              <img
-                src="assets/chair.webp"
-                alt="Венский стул"
-                loading="lazy"
-                decoding="async"
-              />
+        <div class="folders">
+          <div aria-label="Выбрать материал" class="folder-tabs">
+            <button
+              class="folder-tab"
+              data-folder="weave"
+              id="tab-weave"
+              type="button"
+            >
+              Плетение</button
+            ><button
+              class="folder-tab"
+              data-folder="joint"
+              id="tab-joint"
+              type="button"
+            >
+              Каркас</button
+            ><button
+              class="folder-tab"
+              data-folder="fabric"
+              id="tab-fabric"
+              type="button"
+            >
+              Обивка</button
+            ><button
+              class="folder-tab"
+              data-folder="veneer"
+              id="tab-veneer"
+              type="button"
+            >
+              Шпон
+            </button>
+          </div>
+          <article class="folder-panel" data-key="weave" id="folder-weave">
+            <figure class="specimen-photo">
+              <a href="weave.html"
+                ><img
+                  alt="Венский стул после ремонта"
+                  loading="lazy"
+                  src="assets/chair.webp"
+              /></a>
+            </figure>
+            <div class="folder-notes">
+              <p class="eyebrow">Тростник и гнутая древесина</p>
+              <h3>Венский стул</h3>
+              <p>
+                Полотно порвалось в середине сиденья и перестало держать
+                натяжение.
+              </p>
+              <a class="detail-tile" href="weave.html"
+                ><img
+                  alt=""
+                  loading="lazy"
+                  src="assets/chair-before.webp"
+                /><span>Разрыв плетения<small>До реставрации</small></span></a
+              >
+              <a class="button" href="weave.html">Смотреть разбор</a>
             </div>
-            <p class="overline">Порвалось плетение</p>
-            <h3>Венский стул</h3>
-            <p class="card-note">Тростник и гнутая древесина</p></a
-          ><a class="story-card" href="joint.html"
-            ><div class="card-image">
-              <img
-                src="assets/joint.webp"
-                alt="Ослабленный узел"
-                loading="lazy"
-                decoding="async"
-              />
+          </article>
+          <article class="folder-panel" data-key="joint" id="folder-joint">
+            <figure class="specimen-photo">
+              <a href="joint.html"
+                ><img
+                  alt="Ослабленный узел после ремонта"
+                  loading="lazy"
+                  src="assets/joint.webp"
+              /></a>
+            </figure>
+            <div class="folder-notes">
+              <p class="eyebrow">Сборка и посадка деталей</p>
+              <h3>Ослабленный узел</h3>
+              <p>
+                Крепление под сиденьем ослабло. Под нагрузкой ножка смещалась
+                относительно обода.
+              </p>
+              <a class="detail-tile" href="joint.html"
+                ><img
+                  alt=""
+                  loading="lazy"
+                  src="assets/joint-before.webp"
+                /><span>Люфт каркаса<small>До реставрации</small></span></a
+              >
+              <a class="button" href="joint.html">Смотреть разбор</a>
             </div>
-            <p class="overline">Шатается стул</p>
-            <h3>Ослабленный узел</h3>
-            <p class="card-note">Сборка и посадка деталей</p></a
-          ><a class="story-card" href="fabric.html"
-            ><div class="card-image">
-              <img
-                src="assets/hero.webp"
-                alt="Кресло с подлокотниками"
-                loading="lazy"
-                decoding="async"
-              />
+          </article>
+          <article class="folder-panel" data-key="fabric" id="folder-fabric">
+            <figure class="specimen-photo">
+              <a href="fabric.html"
+                ><img
+                  alt="Кресло с подлокотниками после ремонта"
+                  loading="lazy"
+                  src="assets/hero.webp"
+              /></a>
+            </figure>
+            <div class="folder-notes">
+              <p class="eyebrow">Ткань, наполнитель и дуб</p>
+              <h3>Кресло с подлокотниками</h3>
+              <p>
+                На посадочном месте ткань истончилась, волокна разошлись на
+                сгибе.
+              </p>
+              <a class="detail-tile" href="fabric.html"
+                ><img
+                  alt=""
+                  loading="lazy"
+                  src="assets/hero-before.webp"
+                /><span>Износ обивки<small>До реставрации</small></span></a
+              >
+              <a class="button" href="fabric.html">Смотреть разбор</a>
             </div>
-            <p class="overline">Протёрлась обивка</p>
-            <h3>Кресло с подлокотниками</h3>
-            <p class="card-note">Ткань, наполнитель и дуб</p></a
-          ><a class="story-card" href="veneer.html"
-            ><div class="card-image">
-              <img
-                src="assets/sideboard.webp"
-                alt="Ореховый комод"
-                loading="lazy"
-                decoding="async"
-              />
+          </article>
+          <article class="folder-panel" data-key="veneer" id="folder-veneer">
+            <figure class="specimen-photo">
+              <a href="veneer.html"
+                ><img
+                  alt="Ореховый комод после ремонта"
+                  loading="lazy"
+                  src="assets/sideboard.webp"
+              /></a>
+            </figure>
+            <div class="folder-notes">
+              <p class="eyebrow">Облицовка и отделка</p>
+              <h3>Ореховый комод</h3>
+              <p>У края фасада шпон отслоился, местами открылось основание.</p>
+              <a class="detail-tile" href="veneer.html"
+                ><img
+                  alt=""
+                  loading="lazy"
+                  src="assets/sideboard-before.webp"
+                /><span>Отслоение шпона<small>До реставрации</small></span></a
+              >
+              <a class="button" href="veneer.html">Смотреть разбор</a>
             </div>
-            <p class="overline">Отошёл шпон</p>
-            <h3>Ореховый комод</h3>
-            <p class="card-note">Облицовка и отделка</p></a
-          >
+          </article>
         </div>
-      </div>
+      </section>
       <section class="wrap block" id="estimates">
         <div class="sub-heading">
           <div>
@@ -170,13 +256,13 @@
     <footer class="site-foot">
       <div class="wrap">
         <div class="foot-row">
-          <a class="brand" href="./" aria-label="Второй слой, главная"
-            ><img src="icon.svg" width="36" height="36" alt="" /><span
-              >Второй слой.</span
+          <a aria-label="Второй слой, главная" class="brand" href="./"
+            ><img alt="" height="36" src="icon.svg" width="36" /><span
+              >Второй слой</span
             ></a
           >
           <nav aria-label="Разделы в подвале">
-            <a href="projects.html" aria-current="page">Работы</a
+            <a aria-current="page" href="projects.html">Работы</a
             ><a href="workshop.html">Мастерская</a
             ><a href="care.html">Уход и материалы</a
             ><a href="estimate.html">Оценить по фото</a>

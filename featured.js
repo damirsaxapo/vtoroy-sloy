@@ -1,37 +1,48 @@
-const element = (id) => document.getElementById(id);
-const featuredPieces = [
+const defects = [
   {
-    name: "Кресло с подлокотниками",
-    image: "hero.webp",
-    alt: "Дубовое кресло с оливковой обивкой",
+    name: "Разошёлся кант",
+    image: "fabric-macro.webp",
+    alt: "Протёртая оливковая ткань и наполнитель вдоль переднего шва",
+    note: "Когда шов расходится, первым делом проверяют ткань с обеих сторон канта. Затем смотрят, держит ли подушка форму.",
     path: "fabric.html",
   },
   {
-    name: "Комод из ореха",
-    image: "sideboard.webp",
-    alt: "Ореховый комод с восстановленным шпоном",
+    name: "Поднялся шпон",
+    image: "veneer-macro.webp",
+    alt: "Отслоившаяся ореховая облицовка у края нижнего ящика",
+    note: "Светлая полоска на нижней кромке выдаёт основание фасада. Здесь мастер проверяет, какую часть родной облицовки можно закрепить обратно.",
     path: "veneer.html",
   },
   {
-    name: "Венский стул",
-    image: "chair.webp",
-    alt: "Венский стул с плетёным сиденьем",
+    name: "Лопнуло плетение",
+    image: "chair-detail.webp",
+    alt: "Разрыв тростниковых полосок у края сиденья",
+    note: "Оборванные полоски видны у переднего края. Для замены полотна важно проверить и деревянный паз по окружности обода.",
     path: "weave.html",
   },
 ];
-let featured = 0;
+let currentDefect = 0;
+const byId = (id) => document.getElementById(id);
 function moveFeatured(step) {
-  featured = (featured + step + featuredPieces.length) % featuredPieces.length;
-  const piece = featuredPieces[featured];
-  const image = element("featured-img");
-  image.src = "assets/" + piece.image;
-  image.alt = piece.alt;
-  element("featured-link").href = piece.path;
-  element("featured-title").textContent = piece.name;
-  element("position").textContent =
-    String(featured + 1).padStart(2, "0") + " / 03";
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-    image.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 280 });
+  currentDefect = (currentDefect + step + defects.length) % defects.length;
+  const defect = defects[currentDefect];
+  const image = byId("featured-img");
+  image.src = "assets/" + defect.image;
+  image.alt = defect.alt;
+  byId("featured-link").href = byId("featured-read").href = defect.path;
+  byId("featured-title").textContent = defect.name;
+  byId("featured-note").textContent = defect.note;
+  byId("position").textContent =
+    String(currentDefect + 1).padStart(2, "0") + " / 03";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    image.animate(
+      [
+        { opacity: 0.55, transform: "scale(1.03)" },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 320 },
+    );
+  }
 }
 document
   .querySelector(".next")
